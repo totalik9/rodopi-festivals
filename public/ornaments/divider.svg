@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 10" class="ornament-divider">
+  <style>.o{fill:#C44B2B;opacity:.25}</style>
+  <pattern id="p" width="20" height="10" patternUnits="userSpaceOnUse">
+    <path class="o" d="M0,5 L4,1 L8,5 L4,9 Z"/>
+    <path class="o" d="M10,5 L14,1 L18,5 L14,9 Z"/>
+  </pattern>
+  <rect width="200" height="10" fill="url(#p)"/>
+</svg>

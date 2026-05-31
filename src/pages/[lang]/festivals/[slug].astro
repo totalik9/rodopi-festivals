@@ -1,0 +1,202 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import { UI as bg } from '../../../i18n/bg';
+import { UI as en } from '../../../i18n/en';
+import ImageGallery from '../../../components/ImageGallery.astro';
+import type { UILang } from '../../../i18n/bg';
+
+export async function getStaticPaths() {
+  const festivals = await getCollection('festivals');
+  return festivals.flatMap((f) => [
+    { params: { lang: 'bg', slug: f.id } },
+    { params: { lang: 'en', slug: f.id } },
+  ]);
+}
+
+const { lang, slug } = Astro.params;
+const t: UILang = lang === 'bg' ? bg : en;
+
+const festivals = await getCollection('festivals');
+const festival = festivals.find((f) => f.id === slug);
+
+if (!festival) {
+  return Astro.redirect(`/${lang}/festivals/`);
+}
+
+const f = festival.data;
+const startDate = new Date(f.date.start);
+const endDate = f.date.end ? new Date(f.date.end) : null;
+
+const formatDate = (d: Date) =>
+  `${d.getDate()} ${t.months[d.getMonth()]}`;
+
+let dateStr = formatDate(startDate);
+if (endDate && endDate.getTime() !== startDate.getTime()) {
+  dateStr += ` — ${formatDate(endDate)}`;
+}
+dateStr += ` ${startDate.getFullYear()}`;
+if (f.date.isTentative) {
+  dateStr += lang === 'bg' ? ' (очаквана)' : ' (tentative)';
+}
+
+const region = f.location.region;
+const nearby = festivals
+  .filter((n) => n.id !== festival.id && n.data.location.region === region)
+  .slice(0, 3);
+---
+
+<BaseLayout lang={lang} description={f.description.bg.slice(0, 160)}>
+  <article class="page">
+    <div class="container container-narrow">
+      <a href={`/${lang}/festivals/`} class="back-link">{t.festivals.backToList}</a>
+
+      <header class="festival-header">
+        <h1>{f.name[lang] || f.name.bg}</h1>
+        <div class="festival-meta">
+          <span class="meta-item">📅 {dateStr}</span>
+          <span class="meta-item">📍 {f.location.name[lang] || f.location.name.bg}</span>
+          <span class="meta-item">🗺️ {region}</span>
+        </div>
+        <span class={`badge badge-${f.category}`}>
+          {lang === 'bg'
+            ? ({ music: 'Музика', folklore: 'Фолклор', food: 'Храна', religious: 'Религия', sports: 'Спорт', other: 'Други' } as const)[f.category]
+            : f.category}
+        </span>
+        {f.website && (
+          <a href={f.website} class="btn btn-outline festival-website" target="_blank" rel="noopener">
+            🌐 {t.festivals.websiteLabel}
+          </a>
+        )}
+      </header>
+
+      <img src={`${import.meta.env.BASE_URL}ornaments/divider.svg`} alt="" aria-hidden="true" class="section-divider" />
+
+      <section class="festival-description">
+        {f.description.bg.split('\n\n').map((p: string) => (
+          <p>{p.trim()}</p>
+        ))}
+      </section>
+
+      <ImageGallery images={f.images} name={f.name[lang] || f.name.bg} lang={lang} />
+
+      <section class="festival-details">
+        <div class="detail-card">
+          <h3>{t.festivals.locationLabel}</h3>
+          <p>{f.location.name[lang] || f.location.name.bg}</p>
+          <p class="text-muted">{f.location.village}, {f.location.municipality}</p>
+        </div>
+        <div class="detail-card">
+          <h3>{t.festivals.dateLabel}</h3>
+          <p>{dateStr}</p>
+        </div>
+        <div class="detail-card">
+          <h3>{t.festivals.regionLabel}</h3>
+          <p>{region}</p>
+        </div>
+      </section>
+
+      {nearby.length > 0 && (
+        <section class="nearby-section">
+          <img src={`${import.meta.env.BASE_URL}ornaments/divider.svg`} alt="" aria-hidden="true" class="section-divider" />
+          <h3>{lang === 'bg' ? 'Още празници в региона' : 'More festivals in this region'}</h3>
+          <div class="nearby-list">
+            {nearby.map((n) => (
+              <a href={`/${lang}/festivals/${n.id}/`} class="nearby-link">
+                ◆ {n.data.name[lang] || n.data.name.bg}
+              </a>
+            ))}
+          </div>
+        </section>
+      )}
+    </div>
+  </article>
+</BaseLayout>
+
+<style>
+.back-link {
+  display: inline-block;
+  margin-bottom: 1.5rem;
+  font-size: 0.9rem;
+  color: var(--color-text-muted);
+}
+.back-link:hover {
+  color: var(--color-terracotta);
+}
+.festival-header {
+  margin-bottom: 1.5rem;
+}
+.festival-header h1 {
+  margin-bottom: 0.5rem;
+}
+.festival-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  margin: 1rem 0;
+}
+.meta-item {
+  font-size: 0.95rem;
+  color: var(--color-text-muted);
+}
+.festival-website {
+  margin-top: 0.75rem;
+}
+.section-divider {
+  width: 160px;
+  margin: 0 0 2rem;
+  display: block;
+}
+.festival-description {
+  margin: 2rem 0;
+  font-size: 1.05rem;
+  line-height: 1.8;
+}
+.festival-details {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 1.5rem;
+  margin: 2rem 0;
+}
+.detail-card {
+  background: var(--color-accent-light);
+  padding: 1.25rem;
+  border-radius: var(--radius);
+  border-left: 3px solid var(--color-terracotta);
+}
+.detail-card h3 {
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--color-terracotta);
+  margin-bottom: 0.5rem;
+}
+.detail-card p {
+  margin: 0;
+  color: var(--color-brown);
+}
+.text-muted {
+  color: var(--color-text-muted) !important;
+  font-size: 0.85rem;
+}
+.nearby-section {
+  margin-top: 2rem;
+}
+.nearby-section h3 {
+  margin-bottom: 1rem;
+}
+.nearby-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+.nearby-link {
+  padding: 0.5rem;
+  font-family: var(--font-heading);
+  color: var(--color-brown);
+  transition: color 0.2s;
+}
+.nearby-link:hover {
+  color: var(--color-terracotta);
+}
+</style>

@@ -1,0 +1,66 @@
+---
+import type { Festival } from '../types/festival';
+
+interface Props {
+  images: Festival['images'];
+  name: string;
+  lang: string;
+}
+
+const { images, name, lang } = Astro.props;
+---
+
+<div class="gallery">
+  {images?.map((img) => (
+    <figure class={`gallery-item${img.isHero ? ' hero' : ''}`}>
+      <img
+        src={img.src}
+        alt={img.alt?.[lang] || img.alt?.bg || name}
+        loading="lazy"
+      />
+      <figcaption>{img.alt?.[lang] || img.alt?.bg || ''}</figcaption>
+    </figure>
+  ))}
+</div>
+
+<style>
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 1rem;
+  margin: 2rem 0;
+}
+.gallery-item {
+  margin: 0;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  background: var(--color-accent-light);
+}
+.gallery-item img {
+  width: 100%;
+  aspect-ratio: 4/3;
+  object-fit: cover;
+  transition: transform 0.3s;
+}
+.gallery-item:hover img {
+  transform: scale(1.03);
+}
+.gallery-item.hero {
+  grid-column: 1 / -1;
+}
+.gallery-item.hero img {
+  aspect-ratio: 16/9;
+}
+.gallery-item figcaption {
+  padding: 0.5rem 0.75rem;
+  font-size: 0.8rem;
+  color: var(--color-text-muted);
+  font-style: italic;
+}
+
+@media (max-width: 600px) {
+  .gallery {
+    grid-template-columns: 1fr;
+  }
+}
+</style>

@@ -1,0 +1,52 @@
+---
+import type { UILang } from '../i18n/bg';
+import FestivalCard from './FestivalCard.astro';
+
+interface Props {
+  festivals: Array<{ id: string; data: import('../types/festival').Festival }>;
+  t: UILang;
+  lang: string;
+  monthIndex: number;
+}
+
+const { festivals, t, lang, monthIndex } = Astro.props;
+---
+
+<section class="timeline-month">
+  <h2 class="month-header">
+    <span class="month-ornament">◆</span>
+    {t.months[monthIndex]}
+  </h2>
+  {festivals.length === 0 ? (
+    <p class="month-empty">{t.home.noEvents}</p>
+  ) : (
+    <div class="month-festivals grid grid-2">
+      {festivals.map((f) => (
+        <FestivalCard festival={f} t={t} lang={lang} />
+      ))}
+    </div>
+  )}
+</section>
+
+<style>
+.timeline-month {
+  margin-bottom: 3rem;
+}
+.month-header {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 1.5rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 2px solid var(--color-border);
+}
+.month-ornament {
+  color: var(--color-terracotta);
+  font-size: 1.2rem;
+}
+.month-empty {
+  color: var(--color-text-muted);
+  font-style: italic;
+  padding: 1rem 0;
+}
+</style>

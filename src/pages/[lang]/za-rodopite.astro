@@ -1,0 +1,59 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { UI as bg } from '../../i18n/bg';
+import { UI as en } from '../../i18n/en';
+import type { UILang } from '../../i18n/bg';
+
+export async function getStaticPaths() {
+  return [
+    { params: { lang: 'bg' } },
+    { params: { lang: 'en' } },
+  ];
+}
+
+const { lang } = Astro.params;
+const t: UILang = lang === 'bg' ? bg : en;
+---
+
+<BaseLayout lang={lang} description={t.about.description}>
+  <section class="page">
+    <div class="container container-narrow">
+      <h1>{t.about.title}</h1>
+
+      <div class="about-ornament">◆ ◆ ◆</div>
+
+      <p>{t.about.description}</p>
+
+      <img src={`${import.meta.env.BASE_URL}ornaments/divider.svg`} alt="" aria-hidden="true" class="section-divider" />
+
+      <div class="about-cta">
+        <p>{t.about.contribution}</p>
+        <a href="https://github.com" class="btn btn-primary" target="_blank" rel="noopener">
+          ⭐ {t.about.github}
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+.about-ornament {
+  color: var(--color-terracotta);
+  font-size: 1.3rem;
+  letter-spacing: 0.5em;
+  margin-bottom: 1.5rem;
+  opacity: 0.5;
+}
+.about-cta {
+  background: var(--color-accent-light);
+  padding: 2rem;
+  border-radius: var(--radius);
+  text-align: center;
+  margin-top: 2rem;
+}
+.section-divider {
+  width: 160px;
+  margin: 2rem 0;
+  display: block;
+}
+</style>

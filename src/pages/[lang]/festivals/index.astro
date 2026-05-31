@@ -1,0 +1,111 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import { UI as bg } from '../../../i18n/bg';
+import { UI as en } from '../../../i18n/en';
+import FestivalCard from '../../../components/FestivalCard.astro';
+import type { UILang } from '../../../i18n/bg';
+import type { Category } from '../../types/festival';
+
+export async function getStaticPaths() {
+  return [
+    { params: { lang: 'bg' } },
+    { params: { lang: 'en' } },
+  ];
+}
+
+const { lang } = Astro.params;
+const t: UILang = lang === 'bg' ? bg : en;
+
+const festivals = await getCollection('festivals');
+const sorted = festivals.sort(
+  (a, b) => new Date(a.data.date.start).getTime() - new Date(b.data.date.start).getTime()
+);
+
+const allCategories = ['all' as const, ...new Set(festivals.map((f) => f.data.category))] as const;
+const selectedCategory = (Astro.url.searchParams.get('category') || 'all') as string;
+
+const filtered = selectedCategory === 'all'
+  ? sorted
+  : sorted.filter((f) => f.data.category === selectedCategory);
+
+const categoryLabels: Record<string, { bg: string; en: string }> = {
+  all: { bg: 'Всички', en: 'All' },
+  music: { bg: 'Музика', en: 'Music' },
+  folklore: { bg: 'Фолклор', en: 'Folklore' },
+  food: { bg: 'Храна', en: 'Food' },
+  religious: { bg: 'Религия', en: 'Religious' },
+  sports: { bg: 'Спорт', en: 'Sports' },
+  other: { bg: 'Други', en: 'Other' },
+};
+---
+
+<BaseLayout lang={lang} description={t.festivals.subtitle}>
+  <section class="page">
+    <div class="container">
+      <h1>{t.festivals.title}</h1>
+      <p>{t.festivals.subtitle}</p>
+
+      <div class="category-filters">
+        {allCategories.map((cat) => (
+          <a
+            href={cat === 'all' ? `/${lang}/festivals/` : `/${lang}/festivals/?category=${cat}`}
+            class={`filter-btn ${cat === selectedCategory ? 'active' : ''} ${cat === 'all' ? '' : `badge-${cat}`}`}
+          >
+            {categoryLabels[cat][lang] || cat}
+          </a>
+        ))}
+      </div>
+
+      <img src={`${import.meta.env.BASE_URL}ornaments/divider.svg`} alt="" aria-hidden="true" class="section-divider" />
+
+      {filtered.length === 0 ? (
+        <p class="empty-state">{t.festivals.noFestivals}</p>
+      ) : (
+        <div class="grid grid-2">
+          {filtered.map((f) => (
+            <FestivalCard festival={f} t={t} lang={lang} />
+          ))}
+        </div>
+      )}
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+.category-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 1rem 0;
+}
+.filter-btn {
+  padding: 0.35rem 1rem;
+  border-radius: 100px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-decoration: none;
+  color: var(--color-text-muted);
+  border: 1.5px solid var(--color-border);
+  transition: all 0.2s;
+}
+.filter-btn:hover {
+  border-color: var(--color-terracotta);
+}
+.filter-btn.active {
+  background: var(--color-brown);
+  color: var(--color-cream);
+  border-color: var(--color-brown);
+}
+.section-divider {
+  width: 160px;
+  margin: 1rem 0 2rem;
+  display: block;
+}
+.empty-state {
+  text-align: center;
+  color: var(--color-text-muted);
+  font-style: italic;
+  padding: 3rem 0;
+}
+</style>

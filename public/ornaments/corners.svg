@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none">
+  <style>.c{fill:#C44B2B}</style>
+  <path class="c" d="M2,2 L6,2 L6,3 L5,3 L5,4 L7,4 L7,5 L5,5 L5,6 L4,6 L4,5 L2,5 Z"/>
+  <path class="c" d="M22,2 L18,2 L18,3 L19,3 L19,4 L17,4 L17,5 L19,5 L19,6 L20,6 L20,5 L22,5 Z"/>
+  <path class="c" d="M2,22 L6,22 L6,21 L5,21 L5,20 L7,20 L7,19 L5,19 L5,18 L4,18 L4,19 L2,19 Z"/>
+  <path class="c" d="M22,22 L18,22 L18,21 L19,21 L19,20 L17,20 L17,19 L19,19 L19,18 L20,18 L20,19 L22,19 Z"/>
+</svg>

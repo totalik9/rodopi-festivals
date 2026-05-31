@@ -1,0 +1,206 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { UI as bg } from '../../i18n/bg';
+import { UI as en } from '../../i18n/en';
+import TimelineMonth from '../../components/TimelineMonth.astro';
+import type { UILang } from '../../i18n/bg';
+
+export async function getStaticPaths() {
+  return [
+    { params: { lang: 'bg' } },
+    { params: { lang: 'en' } },
+  ];
+}
+
+const { lang } = Astro.params;
+const t: UILang = lang === 'bg' ? bg : en;
+
+const festivals = await getCollection('festivals');
+const allYears = [...new Set(festivals.map((f) => f.data.year))].sort();
+const maxYear = Math.max(...allYears);
+
+const selectedYear = parseInt(Astro.url.searchParams.get('year') || String(maxYear));
+const yearFestivals = festivals
+  .filter((f) => f.data.year === selectedYear)
+  .sort((a, b) => new Date(a.data.date.start).getTime() - new Date(b.data.date.start).getTime());
+
+const today = new Date('2026-05-31');
+const upcoming = yearFestivals.filter((f) => new Date(f.data.date.start) > today);
+const past = yearFestivals.filter((f) => new Date(f.data.date.start) <= today);
+
+function groupByMonth(list: typeof yearFestivals): Record<number, typeof yearFestivals> {
+  const grouped: Record<number, typeof yearFestivals> = {};
+  for (const f of list) {
+    const month = new Date(f.data.date.start).getMonth();
+    (grouped[month] ??= []).push(f);
+  }
+  return grouped;
+}
+
+const upcomingByMonth = groupByMonth(upcoming);
+const pastByMonth = groupByMonth(past);
+const upcomingMonths = Object.keys(upcomingByMonth).map(Number).sort((a, b) => a - b);
+const pastMonths = Object.keys(pastByMonth).map(Number).sort((a, b) => a - b);
+---
+
+<BaseLayout lang={lang} description={t.siteSubtitle}>
+  <section class="hero">
+    <div class="container container-narrow hero-inner">
+      <div class="hero-ornament">◆ ◆ ◆</div>
+      <h1>{t.home.heroTitle}</h1>
+      <p class="hero-subtitle">{t.home.heroSubtitle}</p>
+    </div>
+  </section>
+
+  <section class="page">
+    <div class="container container-narrow">
+      <div class="timeline-header">
+        <h2>{t.home.timelineTitle}</h2>
+        {allYears.length > 1 && (
+          <div class="year-tabs">
+            {allYears.map((year) => (
+              <a
+                href={`/${lang}/?year=${year}`}
+                class={`year-tab ${year === selectedYear ? 'active' : ''}`}
+              >
+                {year}
+              </a>
+            ))}
+          </div>
+        )}
+      </div>
+
+      <img src={`${import.meta.env.BASE_URL}ornaments/divider.svg`} alt="" aria-hidden="true" class="section-divider" />
+
+      {yearFestivals.length === 0 ? (
+        <p class="empty-state">{t.home.noEvents}</p>
+      ) : (
+        <>
+          {upcoming.length > 0 && (
+            <section class="section-group">
+              <div class="section-label">{t.home.upcoming}</div>
+              {upcomingMonths.map((month) => (
+                <TimelineMonth
+                  festivals={upcomingByMonth[month]}
+                  t={t}
+                  lang={lang}
+                  monthIndex={month}
+                />
+              ))}
+            </section>
+          )}
+
+          {upcoming.length > 0 && past.length > 0 && (
+            <img src={`${import.meta.env.BASE_URL}ornaments/divider.svg`} alt="" aria-hidden="true" class="section-divider" />
+          )}
+
+          {past.length > 0 && (
+            <section class="section-group">
+              <div class="section-label past-label">{t.home.past}</div>
+              {pastMonths.map((month) => (
+                <TimelineMonth
+                  festivals={pastByMonth[month]}
+                  t={t}
+                  lang={lang}
+                  monthIndex={month}
+                />
+              ))}
+            </section>
+          )}
+        </>
+      )}
+
+      <div class="view-all">
+        <a href={`/${lang}/festivals/`} class="btn btn-outline">{t.home.viewAll}</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+.hero {
+  padding: 4rem 0 3rem;
+  text-align: center;
+  background: linear-gradient(180deg, var(--color-accent-light) 0%, var(--color-bg) 100%);
+  border-bottom: 1px solid var(--color-border);
+}
+.hero-ornament {
+  color: var(--color-terracotta);
+  font-size: 1.5rem;
+  letter-spacing: 0.5em;
+  margin-bottom: 1rem;
+  opacity: 0.6;
+}
+.hero-subtitle {
+  font-size: 1.1rem;
+  max-width: 600px;
+  margin: 0 auto;
+}
+.timeline-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+.timeline-header h2 {
+  margin: 0;
+}
+.year-tabs {
+  display: flex;
+  gap: 0.5rem;
+}
+.year-tab {
+  padding: 0.4rem 1rem;
+  border-radius: 100px;
+  font-family: var(--font-heading);
+  font-weight: 600;
+  font-size: 0.85rem;
+  color: var(--color-text-muted);
+  text-decoration: none;
+  border: 1.5px solid var(--color-border);
+  transition: all 0.2s;
+}
+.year-tab:hover {
+  border-color: var(--color-terracotta);
+  color: var(--color-terracotta);
+}
+.year-tab.active {
+  background: var(--color-terracotta);
+  color: #fff;
+  border-color: var(--color-terracotta);
+}
+.section-divider {
+  width: 160px;
+  margin: 1.5rem auto 2rem;
+  display: block;
+}
+.section-group {
+  margin-bottom: 1rem;
+}
+.section-label {
+  background: var(--color-green);
+  color: #fff;
+  display: inline-block;
+  padding: 0.3rem 1.2rem;
+  border-radius: 100px;
+  font-family: var(--font-heading);
+  font-size: 0.85rem;
+  font-weight: 700;
+  margin-bottom: 1.5rem;
+}
+.past-label {
+  background: var(--color-text-muted);
+}
+.empty-state {
+  text-align: center;
+  color: var(--color-text-muted);
+  font-style: italic;
+  padding: 3rem 0;
+}
+.view-all {
+  text-align: center;
+  margin-top: 3rem;
+}
+</style>
