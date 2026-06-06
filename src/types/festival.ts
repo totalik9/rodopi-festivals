@@ -1,5 +1,4 @@
 export interface Festival {
-  slug: string;
   name: { bg: string; en: string };
   date: {
     start: Date;
@@ -14,11 +13,16 @@ export interface Festival {
     coordinates: { lat: number; lng: number };
   };
   description: { bg: string };
-  category: 'music' | 'folklore' | 'food' | 'religious' | 'sports' | 'other';
+  category: 'music' | 'folklore' | 'food' | 'religious' | 'sports' | 'ancient-history' | 'nature' | 'other';
   images?: {
     src: string;
     alt: { bg: string; en: string };
     isHero?: boolean;
+    isGenerated?: boolean;
+    source?: string;
+    credit?: string;
+    license?: string;
+    licenseUrl?: string;
   }[];
   website?: string;
   year: number;
@@ -26,7 +30,7 @@ export interface Festival {
 
 export type Category = Festival['category'];
 
-export const CATEGORIES = ['music', 'folklore', 'food', 'religious', 'sports', 'other'] as const;
+export const CATEGORIES = ['music', 'folklore', 'food', 'religious', 'sports', 'ancient-history', 'nature', 'other'] as const;
 
 export const CATEGORY_ICONS: Record<string, { bg: string; en: string }> = {
   music: { bg: '🎵 Музика', en: '🎵 Music' },
@@ -34,5 +38,7 @@ export const CATEGORY_ICONS: Record<string, { bg: string; en: string }> = {
   food: { bg: '🍽️ Храна', en: '🍽️ Food' },
   religious: { bg: '⛪ Религия', en: '⛪ Religious' },
   sports: { bg: '🏃 Спорт', en: '🏃 Sports' },
+  'ancient-history': { bg: '🏛️ Древна история', en: '🏛️ Ancient History' },
+  nature: { bg: '🌿 Природа', en: '🌿 Nature' },
   other: { bg: '🎪 Други', en: '🎪 Other' },
 };

@@ -1,4 +1,4 @@
----
+﻿---
 name:
   bg: "Гайдарски събор Стоилово"
   en: "Bagpipe Gathering Stoilovo"
@@ -21,6 +21,15 @@ description:
     местните жители посрещат гостите с традиционно гостоприемство.
 category: music
 # Image keywords: bagpipe-player, folk-music
-images: []
+images:
+  - src: "/images/festivals/generated-stoilovo-bagpipe.png"
+    alt:
+      bg: "Илюстративна сцена с каба гайди край Стойлово"
+      en: "Illustrative scene with kaba gaida players near Stoilovo"
+    isHero: true
+    isGenerated: true
+    source: "AI-generated fallback asset created for Rodopi Festivals"
+    credit: "OpenAI image generation"
+    license: "Generated image"
 year: 2026
 ---

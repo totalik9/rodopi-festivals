@@ -3,16 +3,17 @@ import '../styles/global.css';
 import { UI as bg } from '../i18n/bg';
 import { UI as en } from '../i18n/en';
 import Nav from '../components/Nav.astro';
-import type { UILang } from '../i18n/bg';
+import type { Lang, UILang } from '../i18n/bg';
 
 interface Props {
-  lang: string;
+  lang: Lang;
   description?: string;
 }
 
 const { lang, description } = Astro.props;
 const t: UILang = lang === 'bg' ? bg : en;
 const altLang = lang === 'bg' ? 'en' : 'bg';
+const repositoryUrl = import.meta.env.PUBLIC_REPOSITORY_URL || 'https://github.com';
 ---
 
 <!DOCTYPE html>
@@ -33,7 +34,7 @@ const altLang = lang === 'bg' ? 'en' : 'bg';
     <div class="container">
       <img src={`${import.meta.env.BASE_URL}ornaments/divider.svg`} alt="" aria-hidden="true" class="footer-divider" />
       <p>{t.footer.builtWith}</p>
-      <a href="https://github.com" class="footer-link">{t.footer.contribute}</a>
+      <a href={repositoryUrl} class="footer-link">{t.footer.contribute}</a>
     </div>
   </footer>
 </body>

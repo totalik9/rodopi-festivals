@@ -1,4 +1,4 @@
----
+﻿---
 name:
   bg: "Поклонение Кръстова гора"
   en: "Krastova Gora Pilgrimage"
@@ -22,6 +22,15 @@ description:
     събира хора от цялата страна.
 category: religious
 # Image keywords: cross, pilgrimage
-images: []
+images:
+  - src: "/images/festivals/generated-krastova-gora.png"
+    alt:
+      bg: "Илюстративна сцена с поклонение на Кръстова гора"
+      en: "Illustrative scene with pilgrimage at Krastova Gora"
+    isHero: true
+    isGenerated: true
+    source: "AI-generated fallback asset created for Rodopi Festivals"
+    credit: "OpenAI image generation"
+    license: "Generated image"
 year: 2026
 ---

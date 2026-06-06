@@ -1,4 +1,4 @@
----
+﻿---
 name:
   bg: "Празник на водата Велинград"
   en: "Water Festival Velingrad"
@@ -20,8 +20,17 @@ description:
     минерални бани, водни атракции, концерти край езерото Клептуза
     и демонстрации на традиционно родопско гостоприемство.
     Велинград разполага с над 80 минерални извора.
-category: other
+category: nature
 # Image keywords: lake, spa-water
-images: []
+images:
+  - src: "/images/festivals/generated-velingrad-water.png"
+    alt:
+      bg: "Илюстративна сцена с минерална вода във Велинград"
+      en: "Illustrative scene with mineral water in Velingrad"
+    isHero: true
+    isGenerated: true
+    source: "AI-generated fallback asset created for Rodopi Festivals"
+    credit: "OpenAI image generation"
+    license: "Generated image"
 year: 2026
 ---

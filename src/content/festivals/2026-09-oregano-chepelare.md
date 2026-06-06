@@ -1,4 +1,4 @@
----
+﻿---
 name:
   bg: "Празник на ригана Чепеларе"
   en: "Oregano Festival Chepelare"
@@ -20,8 +20,17 @@ description:
     бране и сушене на билки, и да си закупят ръчно събрани билкови смеси
     от местни производители. Празникът съчетава кулинарна традиция
     с фолклорна програма и занаятчийски базар.
-category: food
+category: nature
 # Image keywords: oregano, herbs
-images: []
+images:
+  - src: "/images/festivals/generated-chepelare-oregano.png"
+    alt:
+      bg: "Илюстративна сцена с родопски риган, билки и местен базар"
+      en: "Illustrative scene with Rhodope oregano, herbs, and a local market"
+    isHero: true
+    isGenerated: true
+    source: "AI-generated fallback asset created for Rodopi Festivals"
+    credit: "OpenAI image generation"
+    license: "Generated image"
 year: 2026
 ---

@@ -1,4 +1,4 @@
----
+﻿---
 name:
   bg: "Гайдарски събор Гела"
   en: "Bagpipe Gathering Gela"
@@ -22,6 +22,15 @@ description:
     на Родопите.
 category: music
 # Image keywords: bagpipe, bulgarian-folk-music
-images: []
+images:
+  - src: "/images/festivals/generated-gela-bagpipe.png"
+    alt:
+      bg: "Илюстративна сцена с гайдарски събор край Гела"
+      en: "Illustrative scene with a bagpipe gathering near Gela"
+    isHero: true
+    isGenerated: true
+    source: "AI-generated fallback asset created for Rodopi Festivals"
+    credit: "OpenAI image generation"
+    license: "Generated image"
 year: 2026
 ---

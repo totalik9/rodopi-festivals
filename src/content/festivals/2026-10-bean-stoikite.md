@@ -1,4 +1,4 @@
----
+﻿---
 name:
   bg: "Празник на стоишкия фасул"
   en: "Stoikite Bean Festival"
@@ -22,6 +22,15 @@ description:
     фолклорна програма с родопски песни и хора.
 category: food
 # Image keywords: beans, harvest
-images: []
+images:
+  - src: "/images/festivals/generated-stoikite-bean.png"
+    alt:
+      bg: "Илюстративна сцена със стойски фасул и родопска кулинарна маса"
+      en: "Illustrative scene with Stoikite beans and a Rhodope food table"
+    isHero: true
+    isGenerated: true
+    source: "AI-generated fallback asset created for Rodopi Festivals"
+    credit: "OpenAI image generation"
+    license: "Generated image"
 year: 2026
 ---

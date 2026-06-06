@@ -1,4 +1,4 @@
----
+﻿---
 name:
   bg: "Перперикон — Мистерии на скалния град"
   en: "Perperikon — Mysteries of the Rock City"
@@ -20,8 +20,17 @@ description:
     тракийски ритуали, античен театър, музикални и танцови изпълнения.
     Фестивалът съчетава история, мистика и изкуство на фона на
     величествените скални formations на Източните Родопи.
-category: folklore
+category: ancient-history
 # Image keywords: ancient-ruins, thracian-fortress
-images: []
+images:
+  - src: "/images/festivals/commons/2026-06-perperikon.jpg"
+    alt:
+      bg: "Скалният град Перперикон"
+      en: "The rock city of Perperikon"
+    isHero: true
+    source: "https://commons.wikimedia.org/wiki/File:Perperikon_12.JPG"
+    credit: "Wikimedia Commons contributor Just4Nick"
+    license: "CC BY-SA 4.0"
+    licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/"
 year: 2026
 ---

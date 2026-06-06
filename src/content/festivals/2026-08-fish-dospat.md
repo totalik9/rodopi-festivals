@@ -1,4 +1,4 @@
----
+﻿---
 name:
   bg: "Празник на рибата Доспат"
   en: "Fish Festival Dospat"
@@ -22,6 +22,15 @@ description:
     край водите на язовира.
 category: food
 # Image keywords: fish, lake-dam
-images: []
+images:
+  - src: "/images/festivals/generated-dospat-fish.png"
+    alt:
+      bg: "Илюстративна сцена с рибен празник край язовир Доспат"
+      en: "Illustrative scene with a fish festival by Dospat Reservoir"
+    isHero: true
+    isGenerated: true
+    source: "AI-generated fallback asset created for Rodopi Festivals"
+    credit: "OpenAI image generation"
+    license: "Generated image"
 year: 2026
 ---

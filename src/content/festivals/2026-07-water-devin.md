@@ -1,4 +1,4 @@
----
+﻿---
 name:
   bg: "Празник на минералната вода Девин"
   en: "Mineral Water Festival Devin"
@@ -21,8 +21,17 @@ description:
     прохладата на Девинската река. Програмата включва
     туристически обиколки до екопътеките около Девин,
     концерти на открито и дегустация на родопски специалитети.
-category: other
+category: nature
 # Image keywords: river, mountain-water
-images: []
+images:
+  - src: "/images/festivals/generated-devin-water.png"
+    alt:
+      bg: "Илюстративна сцена с минерална вода, родопски текстил и планински Девин"
+      en: "Illustrative scene with mineral water, Rhodope textiles, and mountain Devin"
+    isHero: true
+    isGenerated: true
+    source: "AI-generated fallback asset created for Rodopi Festivals"
+    credit: "OpenAI image generation"
+    license: "Generated image"
 year: 2026
 ---

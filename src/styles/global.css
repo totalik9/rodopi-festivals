@@ -212,16 +212,19 @@ img {
 .badge-food { background: #FFF8E1; color: #B8821A; }
 .badge-religious { background: #E8EAF6; color: #3949AB; }
 .badge-sports { background: #FFEBEE; color: #C62828; }
+.badge-ancient-history { background: #EDE7D8; color: #6D4C1F; }
+.badge-nature { background: #E0F2E5; color: #1B5E20; }
 .badge-other { background: #F3E5F5; color: #7B1FA2; }
 
 /* Responsive grid helper */
 .grid {
   display: grid;
   gap: 1.5rem;
+  min-width: 0;
 }
 
-.grid-2 { grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); }
-.grid-3 { grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); }
+.grid-2 { grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); }
+.grid-3 { grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); }
 
 @media (max-width: 600px) {
   .grid-2,

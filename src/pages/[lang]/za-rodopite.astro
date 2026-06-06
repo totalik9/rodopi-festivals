@@ -11,8 +11,9 @@ export async function getStaticPaths() {
   ];
 }
 
-const { lang } = Astro.params;
+const lang = Astro.params.lang === 'en' ? 'en' : 'bg';
 const t: UILang = lang === 'bg' ? bg : en;
+const repositoryUrl = import.meta.env.PUBLIC_REPOSITORY_URL || 'https://github.com';
 ---
 
 <BaseLayout lang={lang} description={t.about.description}>
@@ -28,7 +29,7 @@ const t: UILang = lang === 'bg' ? bg : en;
 
       <div class="about-cta">
         <p>{t.about.contribution}</p>
-        <a href="https://github.com" class="btn btn-primary" target="_blank" rel="noopener">
+        <a href={repositoryUrl} class="btn btn-primary" target="_blank" rel="noopener">
           ⭐ {t.about.github}
         </a>
       </div>

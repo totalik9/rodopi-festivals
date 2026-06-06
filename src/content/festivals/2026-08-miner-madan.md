@@ -1,4 +1,4 @@
----
+﻿---
 name:
   bg: "Празник на миньора Мадан"
   en: "Miner's Festival Madan"
@@ -22,6 +22,15 @@ description:
     Празникът завършва с голям концерт и празнична заря.
 category: other
 # Image keywords: mining, minerals
-images: []
+images:
+  - src: "/images/festivals/generated-madan-miner.png"
+    alt:
+      bg: "Илюстративна сцена с миньорски празник в Мадан"
+      en: "Illustrative scene with a miners festival in Madan"
+    isHero: true
+    isGenerated: true
+    source: "AI-generated fallback asset created for Rodopi Festivals"
+    credit: "OpenAI image generation"
+    license: "Generated image"
 year: 2026
 ---

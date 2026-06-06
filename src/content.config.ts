@@ -1,5 +1,6 @@
-import { defineCollection, z } from 'astro:content';
+import { defineCollection } from 'astro:content';
 import { glob } from 'astro/loaders';
+import { z } from 'astro/zod';
 
 const festivalsCollection = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/festivals' }),
@@ -29,7 +30,7 @@ const festivalsCollection = defineCollection({
     description: z.object({
       bg: z.string(),
     }),
-    category: z.enum(['music', 'folklore', 'food', 'religious', 'sports', 'other']),
+    category: z.enum(['music', 'folklore', 'food', 'religious', 'sports', 'ancient-history', 'nature', 'other']),
     images: z.array(z.object({
       src: z.string(),
       alt: z.object({
@@ -37,6 +38,11 @@ const festivalsCollection = defineCollection({
         en: z.string(),
       }),
       isHero: z.boolean().optional(),
+      isGenerated: z.boolean().optional(),
+      source: z.string().optional(),
+      credit: z.string().optional(),
+      license: z.string().optional(),
+      licenseUrl: z.string().optional(),
     })).optional().default([]),
     website: z.string().optional(),
     year: z.number(),

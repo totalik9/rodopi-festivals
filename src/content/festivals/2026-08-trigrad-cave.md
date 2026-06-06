@@ -1,4 +1,4 @@
----
+﻿---
 name:
   bg: "Празник на пещерата Триград"
   en: "Trigrad Cave Festival"
@@ -20,8 +20,16 @@ description:
     Празникът включва безплатни обиколки на пещерата, туристически
     походи в ждрелото, спелеоложки демонстрации и вечерна
     фолклорна програма край Триградска река.
-category: other
+category: nature
 # Image keywords: cave, gorge
-images: []
+images:
+  - src: "/images/festivals/commons/2026-08-trigrad-cave.jpg"
+    alt:
+      bg: "Триградското ждрело"
+      en: "Trigrad Gorge"
+    isHero: true
+    source: "https://commons.wikimedia.org/wiki/File:Trigrad_gorge.jpg"
+    credit: "Wikimedia Commons contributors"
+    license: "Commons reusable license"
 year: 2026
 ---

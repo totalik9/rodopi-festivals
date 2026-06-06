@@ -18,8 +18,14 @@ description:
   bg: ""
 category: folklore
 images:
-  - src: "/images/festivals/placeholder.jpg"
-    alt: { bg: "", en: "" }
+  - src: ""
+    alt:
+      bg: ""
+      en: ""
+    source: ""
+    credit: ""
+    license: ""
+    licenseUrl: ""
     isHero: true
 website: ""
 year: 2026

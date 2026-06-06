@@ -1,4 +1,4 @@
----
+﻿---
 name:
   bg: "Празник на киселото мляко Момчиловци"
   en: "Yoghurt Festival Momchilovtsi"
@@ -22,6 +22,15 @@ description:
     кулинарни демонстрации и фолклорни изпълнения на местни състави.
 category: food
 # Image keywords: yogurt, dairy
-images: []
+images:
+  - src: "/images/festivals/generated-momchilovtsi-yoghurt.png"
+    alt:
+      bg: "Илюстративна сцена с домашно кисело мляко и родопска трапеза"
+      en: "Illustrative scene with homemade yoghurt and a Rhodope table"
+    isHero: true
+    isGenerated: true
+    source: "AI-generated fallback asset created for Rodopi Festivals"
+    credit: "OpenAI image generation"
+    license: "Generated image"
 year: 2026
 ---

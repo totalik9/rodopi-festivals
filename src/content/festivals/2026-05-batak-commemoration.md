@@ -1,4 +1,4 @@
----
+﻿---
 name:
   bg: "Баташки исторически възпоменания"
   en: "Batak Historical Commemoration"
@@ -23,6 +23,14 @@ description:
     фолклорно наследство на Баташкия край.
 category: other
 # Image keywords: bulgarian-monastery, memorial
-images: []
+images:
+  - src: "/images/festivals/commons/2026-05-batak-commemoration.jpg"
+    alt:
+      bg: "Историческата църква в Батак"
+      en: "The historic church in Batak"
+    isHero: true
+    source: "https://commons.wikimedia.org/wiki/File:Batak-Church-StNedelya.jpg"
+    credit: "Wikimedia Commons contributors"
+    license: "Commons reusable license"
 year: 2026
 ---

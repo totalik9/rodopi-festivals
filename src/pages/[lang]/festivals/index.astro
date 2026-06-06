@@ -5,7 +5,6 @@ import { UI as bg } from '../../../i18n/bg';
 import { UI as en } from '../../../i18n/en';
 import FestivalCard from '../../../components/FestivalCard.astro';
 import type { UILang } from '../../../i18n/bg';
-import type { Category } from '../../types/festival';
 
 export async function getStaticPaths() {
   return [
@@ -14,7 +13,7 @@ export async function getStaticPaths() {
   ];
 }
 
-const { lang } = Astro.params;
+const lang = Astro.params.lang === 'en' ? 'en' : 'bg';
 const t: UILang = lang === 'bg' ? bg : en;
 
 const festivals = await getCollection('festivals');
@@ -36,6 +35,8 @@ const categoryLabels: Record<string, { bg: string; en: string }> = {
   food: { bg: 'Храна', en: 'Food' },
   religious: { bg: 'Религия', en: 'Religious' },
   sports: { bg: 'Спорт', en: 'Sports' },
+  'ancient-history': { bg: 'Древна история', en: 'Ancient History' },
+  nature: { bg: 'Природа', en: 'Nature' },
   other: { bg: 'Други', en: 'Other' },
 };
 ---

@@ -1,4 +1,4 @@
----
+﻿---
 name:
   bg: "Ардински дни на културата"
   en: "Ardino Days of Culture"
@@ -22,6 +22,15 @@ description:
     с тържествено шествие и богата културна програма.
 category: folklore
 # Image keywords: bulgarian-culture, folk-dance
-images: []
+images:
+  - src: "/images/festivals/generated-ardino-culture.png"
+    alt:
+      bg: "Илюстративна сцена с фолклорни танци в Ардино"
+      en: "Illustrative scene with folk dancing in Ardino"
+    isHero: true
+    isGenerated: true
+    source: "AI-generated fallback asset created for Rodopi Festivals"
+    credit: "OpenAI image generation"
+    license: "Generated image"
 year: 2026
 ---

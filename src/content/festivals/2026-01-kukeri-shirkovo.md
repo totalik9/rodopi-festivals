@@ -1,4 +1,4 @@
----
+﻿---
 name:
   bg: "Кукерски празник Ширково"
   en: "Kukeri Festival Shirkovo"
@@ -22,6 +22,15 @@ description:
     и обща трапеза с местни гозби.
 category: folklore
 # Image keywords: kukeri, bulgarian-masquerade
-images: []
+images:
+  - src: "/images/festivals/generated-kukeri-shirkovo.png"
+    alt:
+      bg: "Илюстративна сцена с кукери в родопско село"
+      en: "Illustrative scene with kukeri in a Rhodope village"
+    isHero: true
+    isGenerated: true
+    source: "AI-generated fallback asset created for Rodopi Festivals"
+    credit: "OpenAI image generation"
+    license: "Generated image"
 year: 2026
 ---

@@ -1,4 +1,4 @@
----
+﻿---
 name:
   bg: "Международен фестивал на двугласното пеене Неделино"
   en: "International Two-Voice Singing Festival Nedelino"
@@ -21,6 +21,15 @@ description:
     и пази тази традиция от векове.
 category: music
 # Image keywords: bulgarian-folk-singing, choir
-images: []
+images:
+  - src: "/images/festivals/generated-nedelino-two-voice.png"
+    alt:
+      bg: "Илюстративна сцена с двугласно пеене в Неделино"
+      en: "Illustrative scene with two-voice singing in Nedelino"
+    isHero: true
+    isGenerated: true
+    source: "AI-generated fallback asset created for Rodopi Festivals"
+    credit: "OpenAI image generation"
+    license: "Generated image"
 year: 2026
 ---

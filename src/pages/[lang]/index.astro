@@ -13,7 +13,7 @@ export async function getStaticPaths() {
   ];
 }
 
-const { lang } = Astro.params;
+const lang = Astro.params.lang === 'en' ? 'en' : 'bg';
 const t: UILang = lang === 'bg' ? bg : en;
 
 const festivals = await getCollection('festivals');
@@ -25,7 +25,8 @@ const yearFestivals = festivals
   .filter((f) => f.data.year === selectedYear)
   .sort((a, b) => new Date(a.data.date.start).getTime() - new Date(b.data.date.start).getTime());
 
-const today = new Date('2026-05-31');
+const today = new Date();
+today.setHours(0, 0, 0, 0);
 const upcoming = yearFestivals.filter((f) => new Date(f.data.date.start) > today);
 const past = yearFestivals.filter((f) => new Date(f.data.date.start) <= today);
 

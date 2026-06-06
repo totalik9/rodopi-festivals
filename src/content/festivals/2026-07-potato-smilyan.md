@@ -1,4 +1,4 @@
----
+﻿---
 name:
   bg: "Празник на родопския картоф Смилян"
   en: "Rodopi Potato Festival Smilyan"
@@ -22,6 +22,15 @@ description:
     програма с местни изпълнители.
 category: food
 # Image keywords: potato-harvest, potatoes
-images: []
+images:
+  - src: "/images/festivals/generated-smilyan-potato.png"
+    alt:
+      bg: "Илюстративна сцена с родопски картофи и местна празнична трапеза"
+      en: "Illustrative scene with Rhodope potatoes and a local festival table"
+    isHero: true
+    isGenerated: true
+    source: "AI-generated fallback asset created for Rodopi Festivals"
+    credit: "OpenAI image generation"
+    license: "Generated image"
 year: 2026
 ---

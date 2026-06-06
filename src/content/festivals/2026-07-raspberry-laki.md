@@ -1,4 +1,4 @@
----
+﻿---
 name:
   bg: "Празник на малината Лъки"
   en: "Raspberry Festival Laki"
@@ -22,6 +22,15 @@ description:
     програма с родопска музика.
 category: food
 # Image keywords: raspberry, berries
-images: []
+images:
+  - src: "/images/festivals/generated-laki-raspberry.png"
+    alt:
+      bg: "Илюстративна сцена с малини, местни продукти и родопски пейзаж"
+      en: "Illustrative scene with raspberries, local products, and a Rhodope landscape"
+    isHero: true
+    isGenerated: true
+    source: "AI-generated fallback asset created for Rodopi Festivals"
+    credit: "OpenAI image generation"
+    license: "Generated image"
 year: 2026
 ---

@@ -1,4 +1,4 @@
----
+﻿---
 name:
   bg: "Илинденски събор Рожен"
   en: "Ilinden Gathering Rozhen"
@@ -23,7 +23,15 @@ description:
     общото родопско хоро, което се извива вечерта под открито небе.
 category: folklore
 # Image keywords: bulgarian-folk-dance, gathering
-images: []
-website: "https://rozhen.bg"
+images:
+  - src: "/images/festivals/generated-rozhen-gathering.png"
+    alt:
+      bg: "Илюстративна сцена от фолклорен събор на Роженските поляни"
+      en: "Illustrative scene from a folklore gathering at Rozhen Meadows"
+    isHero: true
+    isGenerated: true
+    source: "AI-generated fallback asset created for Rodopi Festivals"
+    credit: "OpenAI image generation"
+    license: "Generated image"
 year: 2026
 ---

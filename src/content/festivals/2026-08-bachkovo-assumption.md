@@ -1,4 +1,4 @@
----
+﻿---
 name:
   bg: "Успение Богородично — Бачковски манастир"
   en: "Assumption of Mary — Bachkovo Monastery"
@@ -22,6 +22,15 @@ description:
     Носенето на чудотворната икона е кулминацията на празника.
 category: religious
 # Image keywords: monastery, bulgarian-orthodox
-images: []
+images:
+  - src: "/images/festivals/generated-bachkovo-assumption.png"
+    alt:
+      bg: "Илюстративна сцена с поклонници в Бачковския манастир"
+      en: "Illustrative scene with pilgrims at Bachkovo Monastery"
+    isHero: true
+    isGenerated: true
+    source: "AI-generated fallback asset created for Rodopi Festivals"
+    credit: "OpenAI image generation"
+    license: "Generated image"
 year: 2026
 ---

@@ -45,4 +45,47 @@ export const UI = {
   },
 } as const;
 
-export type UILang = typeof UI;
+export type Lang = 'bg' | 'en';
+
+export interface UILang {
+  siteTitle: string;
+  siteSubtitle: string;
+  nav: {
+    home: string;
+    festivals: string;
+    about: string;
+    year: string;
+  };
+  home: {
+    heroTitle: string;
+    heroSubtitle: string;
+    timelineTitle: string;
+    noEvents: string;
+    viewAll: string;
+    upcoming: string;
+    past: string;
+  };
+  festivals: {
+    title: string;
+    subtitle: string;
+    filterAll: string;
+    dateLabel: string;
+    locationLabel: string;
+    regionLabel: string;
+    websiteLabel: string;
+    noFestivals: string;
+    backToList: string;
+    share: string;
+  };
+  about: {
+    title: string;
+    description: string;
+    contribution: string;
+    github: string;
+  };
+  months: readonly string[];
+  footer: {
+    builtWith: string;
+    contribute: string;
+  };
+}

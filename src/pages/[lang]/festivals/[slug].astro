@@ -14,7 +14,8 @@ export async function getStaticPaths() {
   ]);
 }
 
-const { lang, slug } = Astro.params;
+const lang = Astro.params.lang === 'en' ? 'en' : 'bg';
+const { slug } = Astro.params;
 const t: UILang = lang === 'bg' ? bg : en;
 
 const festivals = await getCollection('festivals');
@@ -41,6 +42,16 @@ if (f.date.isTentative) {
 }
 
 const region = f.location.region;
+const categoryLabels = {
+  music: { bg: 'Музика', en: 'Music' },
+  folklore: { bg: 'Фолклор', en: 'Folklore' },
+  food: { bg: 'Храна', en: 'Food' },
+  religious: { bg: 'Религия', en: 'Religious' },
+  sports: { bg: 'Спорт', en: 'Sports' },
+  'ancient-history': { bg: 'Древна история', en: 'Ancient History' },
+  nature: { bg: 'Природа', en: 'Nature' },
+  other: { bg: 'Други', en: 'Other' },
+} as const;
 const nearby = festivals
   .filter((n) => n.id !== festival.id && n.data.location.region === region)
   .slice(0, 3);
@@ -59,9 +70,7 @@ const nearby = festivals
           <span class="meta-item">🗺️ {region}</span>
         </div>
         <span class={`badge badge-${f.category}`}>
-          {lang === 'bg'
-            ? ({ music: 'Музика', folklore: 'Фолклор', food: 'Храна', religious: 'Религия', sports: 'Спорт', other: 'Други' } as const)[f.category]
-            : f.category}
+          {categoryLabels[f.category][lang]}
         </span>
         {f.website && (
           <a href={f.website} class="btn btn-outline festival-website" target="_blank" rel="noopener">

@@ -1,4 +1,4 @@
----
+﻿---
 name:
   bg: "Орфееви празници Смолян"
   en: "Orpheus Celebrations Smolyan"
@@ -23,6 +23,15 @@ description:
     на открито в амфитеатъра на Смолян.
 category: music
 # Image keywords: smolyan, rhodope-mountains
-images: []
+images:
+  - src: "/images/festivals/generated-orpheus-smolyan.png"
+    alt:
+      bg: "Илюстративна сцена с фолклорен концерт в Смолян"
+      en: "Illustrative scene with a folklore concert in Smolyan"
+    isHero: true
+    isGenerated: true
+    source: "AI-generated fallback asset created for Rodopi Festivals"
+    credit: "OpenAI image generation"
+    license: "Generated image"
 year: 2026
 ---

@@ -1,4 +1,4 @@
----
+﻿---
 name:
   bg: "Кукерски празник Широка лъка"
   en: "Kukeri Festival Shiroka Laka"
@@ -21,6 +21,15 @@ description:
     Широлъшка фолклорна група и гайдарски състав.
 category: folklore
 # Image keywords: kukeri, bulgarian-costume
-images: []
+images:
+  - src: "/images/festivals/generated-shiroka-laka-kukeri.png"
+    alt:
+      bg: "Илюстративна сцена с кукери по улиците на Широка лъка"
+      en: "Illustrative scene with kukeri in the streets of Shiroka Laka"
+    isHero: true
+    isGenerated: true
+    source: "AI-generated fallback asset created for Rodopi Festivals"
+    credit: "OpenAI image generation"
+    license: "Generated image"
 year: 2026
 ---

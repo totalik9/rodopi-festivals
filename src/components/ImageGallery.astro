@@ -1,27 +1,45 @@
 ---
 import type { Festival } from '../types/festival';
+import type { Lang } from '../i18n/bg';
 
 interface Props {
   images: Festival['images'];
   name: string;
-  lang: string;
+  lang: Lang;
 }
 
 const { images, name, lang } = Astro.props;
 ---
 
-<div class="gallery">
-  {images?.map((img) => (
-    <figure class={`gallery-item${img.isHero ? ' hero' : ''}`}>
-      <img
-        src={img.src}
-        alt={img.alt?.[lang] || img.alt?.bg || name}
-        loading="lazy"
-      />
-      <figcaption>{img.alt?.[lang] || img.alt?.bg || ''}</figcaption>
-    </figure>
-  ))}
-</div>
+{images?.length ? (
+  <div class="gallery">
+    {images.map((img) => {
+      const caption = img.alt?.[lang] || img.alt?.bg || name;
+      const attribution = [img.credit, img.license].filter(Boolean).join(' · ');
+      const generatedLabel = lang === 'bg' ? 'Илюстративно AI изображение' : 'AI-generated illustrative image';
+      const sourceIsUrl = img.source?.startsWith('http://') || img.source?.startsWith('https://');
+
+      return (
+        <figure class={`gallery-item${img.isHero ? ' hero' : ''}`}>
+          <img
+            src={img.src}
+            alt={caption}
+            loading="lazy"
+          />
+          <figcaption>
+            <span>{caption}</span>
+            {img.isGenerated && <small>{generatedLabel}</small>}
+            {attribution && (
+              <small>
+                {sourceIsUrl ? <a href={img.source} target="_blank" rel="noopener">{attribution}</a> : attribution}
+              </small>
+            )}
+          </figcaption>
+        </figure>
+      );
+    })}
+  </div>
+) : null}
 
 <style>
 .gallery {
@@ -52,10 +70,20 @@ const { images, name, lang } = Astro.props;
   aspect-ratio: 16/9;
 }
 .gallery-item figcaption {
-  padding: 0.5rem 0.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding: 0.6rem 0.75rem;
   font-size: 0.8rem;
   color: var(--color-text-muted);
   font-style: italic;
+}
+.gallery-item small {
+  font-size: 0.7rem;
+  font-style: normal;
+}
+.gallery-item a {
+  color: var(--color-terracotta);
 }
 
 @media (max-width: 600px) {

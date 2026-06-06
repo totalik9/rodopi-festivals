@@ -1,4 +1,4 @@
----
+﻿---
 name:
   bg: "Златоградски чеверме"
   en: "Zlatograd Cheverme Festival"
@@ -22,6 +22,15 @@ description:
     местни вина и родопски специалитети.
 category: food
 # Image keywords: roast-lamb, spit-roast
-images: []
+images:
+  - src: "/images/festivals/generated-zlatograd-cheverme.png"
+    alt:
+      bg: "Илюстративна сцена с родопско чеверме в стария Златоград"
+      en: "Illustrative scene with Rhodope cheverme in old Zlatograd"
+    isHero: true
+    isGenerated: true
+    source: "AI-generated fallback asset created for Rodopi Festivals"
+    credit: "OpenAI image generation"
+    license: "Generated image"
 year: 2026
 ---

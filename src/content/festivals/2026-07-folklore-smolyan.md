@@ -1,4 +1,4 @@
----
+﻿---
 name:
   bg: "Фолклорен фестивал Смолян"
   en: "Folklore Festival Smolyan"
@@ -22,6 +22,15 @@ description:
     детска работилница за запознаване с родопския бит и култура.
 category: folklore
 # Image keywords: bulgarian-folk, folk-dance
-images: []
+images:
+  - src: "/images/festivals/generated-smolyan-folklore.png"
+    alt:
+      bg: "Илюстративна сцена с родопски фолклорен фестивал в Смолян"
+      en: "Illustrative scene with a Rhodope folklore festival in Smolyan"
+    isHero: true
+    isGenerated: true
+    source: "AI-generated fallback asset created for Rodopi Festivals"
+    credit: "OpenAI image generation"
+    license: "Generated image"
 year: 2026
 ---

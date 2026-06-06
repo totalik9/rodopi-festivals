@@ -1,4 +1,4 @@
----
+﻿---
 name:
   bg: "Събор на каракачаните Смолянски езера"
   en: "Karakachan Gathering Smolyan Lakes"
@@ -22,6 +22,15 @@ description:
     уникална възможност да се докоснете до една изчезваща култура.
 category: folklore
 # Image keywords: bulgarian-costume, shepherd
-images: []
+images:
+  - src: "/images/festivals/generated-karakachan-smolyan.png"
+    alt:
+      bg: "Илюстративна сцена с каракачански събор край Смолян"
+      en: "Illustrative scene with a Karakachan gathering near Smolyan"
+    isHero: true
+    isGenerated: true
+    source: "AI-generated fallback asset created for Rodopi Festivals"
+    credit: "OpenAI image generation"
+    license: "Generated image"
 year: 2026
 ---
