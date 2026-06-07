@@ -3,6 +3,7 @@ import Nav from '../components/Nav.astro';
 import { UI as bg } from '../i18n/bg';
 import { UI as en } from '../i18n/en';
 import type { Lang, UILang } from '../i18n/bg';
+import { withBase } from '../utils/paths';
 
 interface Props {
   lang: Lang;
@@ -23,7 +24,7 @@ const repositoryUrl = import.meta.env.PUBLIC_REPOSITORY_URL || 'https://github.c
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>{title} — {t.siteTitle}</title>
   <meta name="description" content={description || t.siteSubtitle} />
-  <link rel="icon" type="image/svg+xml" href={`${import.meta.env.BASE_URL}ornaments/favicon.svg`} />
+  <link rel="icon" type="image/svg+xml" href={withBase('/ornaments/favicon.svg')} />
 </head>
 <body>
   <Nav t={t} currentLang={lang} altLang={altLang} />
@@ -32,7 +33,7 @@ const repositoryUrl = import.meta.env.PUBLIC_REPOSITORY_URL || 'https://github.c
   </main>
   <footer class="site-footer">
     <div class="container">
-      <img src={`${import.meta.env.BASE_URL}ornaments/divider.svg`} alt="" aria-hidden="true" class="footer-divider" />
+      <img src={withBase('/ornaments/divider.svg')} alt="" aria-hidden="true" class="footer-divider" />
       <p>{t.footer.builtWith}</p>
       <a href={repositoryUrl} class="footer-link">{t.footer.contribute}</a>
     </div>

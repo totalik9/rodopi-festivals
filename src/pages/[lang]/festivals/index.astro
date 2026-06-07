@@ -5,6 +5,7 @@ import { UI as bg } from '../../../i18n/bg';
 import { UI as en } from '../../../i18n/en';
 import FestivalCard from '../../../components/FestivalCard.astro';
 import type { UILang } from '../../../i18n/bg';
+import { withBase } from '../../../utils/paths';
 
 export async function getStaticPaths() {
   return [
@@ -50,7 +51,7 @@ const categoryLabels: Record<string, { bg: string; en: string }> = {
       <div class="category-filters">
         {allCategories.map((cat) => (
           <a
-            href={cat === 'all' ? `/${lang}/festivals/` : `/${lang}/festivals/?category=${cat}`}
+            href={withBase(cat === 'all' ? `/${lang}/festivals/` : `/${lang}/festivals/?category=${cat}`)}
             class={`filter-btn ${cat === selectedCategory ? 'active' : ''} ${cat === 'all' ? '' : `badge-${cat}`}`}
           >
             {categoryLabels[cat][lang] || cat}
@@ -58,7 +59,7 @@ const categoryLabels: Record<string, { bg: string; en: string }> = {
         ))}
       </div>
 
-      <img src={`${import.meta.env.BASE_URL}ornaments/divider.svg`} alt="" aria-hidden="true" class="section-divider" />
+      <img src={withBase('/ornaments/divider.svg')} alt="" aria-hidden="true" class="section-divider" />
 
       {filtered.length === 0 ? (
         <p class="empty-state">{t.festivals.noFestivals}</p>

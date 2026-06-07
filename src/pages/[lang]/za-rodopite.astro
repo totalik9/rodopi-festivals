@@ -3,6 +3,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import { UI as bg } from '../../i18n/bg';
 import { UI as en } from '../../i18n/en';
 import type { UILang } from '../../i18n/bg';
+import { withBase } from '../../utils/paths';
 
 export async function getStaticPaths() {
   return [
@@ -25,7 +26,7 @@ const repositoryUrl = import.meta.env.PUBLIC_REPOSITORY_URL || 'https://github.c
 
       <p>{t.about.description}</p>
 
-      <img src={`${import.meta.env.BASE_URL}ornaments/divider.svg`} alt="" aria-hidden="true" class="section-divider" />
+      <img src={withBase('/ornaments/divider.svg')} alt="" aria-hidden="true" class="section-divider" />
 
       <div class="about-cta">
         <p>{t.about.contribution}</p>

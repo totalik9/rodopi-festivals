@@ -1,6 +1,7 @@
 ---
 import type { Festival } from '../types/festival';
 import type { Lang, UILang } from '../i18n/bg';
+import { withBase } from '../utils/paths';
 
 interface Props {
   festival: {
@@ -15,6 +16,8 @@ interface Props {
 const { festival, t, lang } = Astro.props;
 const f = festival.data;
 const heroImage = f.images?.find((img) => img.isHero) || f.images?.[0];
+const heroImageSrc = heroImage ? withBase(heroImage.src) : '';
+const faviconUrl = withBase('/ornaments/favicon.svg');
 const startDate = new Date(f.date.start);
 const endDate = f.date.end ? new Date(f.date.end) : null;
 
@@ -31,11 +34,11 @@ if (f.date.isTentative) {
 }
 ---
 
-<a href={`/${lang}/festivals/${festival.id}/`} class="festival-card card">
+<a href={withBase(`/${lang}/festivals/${festival.id}/`)} class="festival-card card" style={`--favicon-url: url('${faviconUrl}')`}>
   <div class={`card-image${heroImage ? '' : ' has-image-error'}`}>
     {heroImage && (
       <img
-        src={heroImage.src}
+        src={heroImageSrc}
         alt={heroImage.alt?.[lang] || f.name[lang] || f.name.bg}
         loading="lazy"
         referrerpolicy="no-referrer"
@@ -73,7 +76,7 @@ if (f.date.isTentative) {
   content: '';
   width: 42px;
   height: 42px;
-  background: url('/ornaments/favicon.svg') center / contain no-repeat;
+  background: var(--favicon-url) center / contain no-repeat;
   opacity: 0.28;
 }
 .card-image img {

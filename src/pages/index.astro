@@ -1,3 +1,9 @@
-<meta http-equiv="refresh" content="0;url=/bg/" />
-<script>location.href='/bg/'</script>
-<a href="/bg/">Вход / Enter</a>
+---
+import { withBase } from '../utils/paths';
+
+const bgUrl = withBase('/bg/');
+---
+
+<meta http-equiv="refresh" content={`0;url=${bgUrl}`} />
+<script is:inline define:vars={{ bgUrl }}>location.href = bgUrl;</script>
+<a href={bgUrl}>Enter</a>

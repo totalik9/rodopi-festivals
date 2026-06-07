@@ -5,6 +5,7 @@ import { UI as bg } from '../../i18n/bg';
 import { UI as en } from '../../i18n/en';
 import TimelineMonth from '../../components/TimelineMonth.astro';
 import type { UILang } from '../../i18n/bg';
+import { withBase } from '../../utils/paths';
 
 export async function getStaticPaths() {
   return [
@@ -62,7 +63,7 @@ const pastMonths = Object.keys(pastByMonth).map(Number).sort((a, b) => a - b);
           <div class="year-tabs">
             {allYears.map((year) => (
               <a
-                href={`/${lang}/?year=${year}`}
+                href={withBase(`/${lang}/?year=${year}`)}
                 class={`year-tab ${year === selectedYear ? 'active' : ''}`}
               >
                 {year}
@@ -72,7 +73,7 @@ const pastMonths = Object.keys(pastByMonth).map(Number).sort((a, b) => a - b);
         )}
       </div>
 
-      <img src={`${import.meta.env.BASE_URL}ornaments/divider.svg`} alt="" aria-hidden="true" class="section-divider" />
+      <img src={withBase('/ornaments/divider.svg')} alt="" aria-hidden="true" class="section-divider" />
 
       {yearFestivals.length === 0 ? (
         <p class="empty-state">{t.home.noEvents}</p>
@@ -93,7 +94,7 @@ const pastMonths = Object.keys(pastByMonth).map(Number).sort((a, b) => a - b);
           )}
 
           {upcoming.length > 0 && past.length > 0 && (
-            <img src={`${import.meta.env.BASE_URL}ornaments/divider.svg`} alt="" aria-hidden="true" class="section-divider" />
+            <img src={withBase('/ornaments/divider.svg')} alt="" aria-hidden="true" class="section-divider" />
           )}
 
           {past.length > 0 && (
@@ -113,7 +114,7 @@ const pastMonths = Object.keys(pastByMonth).map(Number).sort((a, b) => a - b);
       )}
 
       <div class="view-all">
-        <a href={`/${lang}/festivals/`} class="btn btn-outline">{t.home.viewAll}</a>
+        <a href={withBase(`/${lang}/festivals/`)} class="btn btn-outline">{t.home.viewAll}</a>
       </div>
     </div>
   </section>

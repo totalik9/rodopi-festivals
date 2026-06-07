@@ -5,6 +5,7 @@ import { UI as bg } from '../../../i18n/bg';
 import { UI as en } from '../../../i18n/en';
 import ImageGallery from '../../../components/ImageGallery.astro';
 import type { UILang } from '../../../i18n/bg';
+import { withBase } from '../../../utils/paths';
 
 export async function getStaticPaths() {
   const festivals = await getCollection('festivals');
@@ -22,7 +23,7 @@ const festivals = await getCollection('festivals');
 const festival = festivals.find((f) => f.id === slug);
 
 if (!festival) {
-  return Astro.redirect(`/${lang}/festivals/`);
+  return Astro.redirect(withBase(`/${lang}/festivals/`));
 }
 
 const f = festival.data;
@@ -60,7 +61,7 @@ const nearby = festivals
 <BaseLayout lang={lang} description={f.description.bg.slice(0, 160)}>
   <article class="page">
     <div class="container container-narrow">
-      <a href={`/${lang}/festivals/`} class="back-link">{t.festivals.backToList}</a>
+      <a href={withBase(`/${lang}/festivals/`)} class="back-link">{t.festivals.backToList}</a>
 
       <header class="festival-header">
         <h1>{f.name[lang] || f.name.bg}</h1>
@@ -79,7 +80,7 @@ const nearby = festivals
         )}
       </header>
 
-      <img src={`${import.meta.env.BASE_URL}ornaments/divider.svg`} alt="" aria-hidden="true" class="section-divider" />
+      <img src={withBase('/ornaments/divider.svg')} alt="" aria-hidden="true" class="section-divider" />
 
       <section class="festival-description">
         {f.description.bg.split('\n\n').map((p: string) => (
@@ -107,11 +108,11 @@ const nearby = festivals
 
       {nearby.length > 0 && (
         <section class="nearby-section">
-          <img src={`${import.meta.env.BASE_URL}ornaments/divider.svg`} alt="" aria-hidden="true" class="section-divider" />
+          <img src={withBase('/ornaments/divider.svg')} alt="" aria-hidden="true" class="section-divider" />
           <h3>{lang === 'bg' ? 'Още празници в региона' : 'More festivals in this region'}</h3>
           <div class="nearby-list">
             {nearby.map((n) => (
-              <a href={`/${lang}/festivals/${n.id}/`} class="nearby-link">
+              <a href={withBase(`/${lang}/festivals/${n.id}/`)} class="nearby-link">
                 ◆ {n.data.name[lang] || n.data.name.bg}
               </a>
             ))}

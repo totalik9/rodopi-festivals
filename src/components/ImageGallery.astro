@@ -1,6 +1,7 @@
 ---
 import type { Festival } from '../types/festival';
 import type { Lang } from '../i18n/bg';
+import { withBase } from '../utils/paths';
 
 interface Props {
   images: Festival['images'];
@@ -22,7 +23,7 @@ const { images, name, lang } = Astro.props;
       return (
         <figure class={`gallery-item${img.isHero ? ' hero' : ''}`}>
           <img
-            src={img.src}
+            src={withBase(img.src)}
             alt={caption}
             loading="lazy"
           />
